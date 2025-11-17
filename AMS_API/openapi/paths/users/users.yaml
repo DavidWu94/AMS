@@ -1,0 +1,26 @@
+get:
+  summary: Get user list
+  tags:
+    - Users
+  responses:
+    "200":
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "../../components.yaml#/schemas/User"
+post:
+  summary: Create user
+  tags:
+    - Users
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../components.yaml#/schemas/User"
+  responses:
+    "201":
+      description: Created

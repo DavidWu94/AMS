@@ -1,0 +1,19 @@
+schemas:
+  User:
+    type: object
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      email:
+        type: string
+
+  UserCreate:
+    type: object
+    required: [name, email]
+    properties:
+      name:
+        type: string
+      email:
+        type: string

@@ -1,0 +1,11 @@
+openapi: 3.1.0
+info:
+  title: AMS_API_規格書
+  version: "1.0.0"
+
+paths:
+  /auth/login:
+    $ref: './paths/auth/login.yaml'
+
+  /users/users:
+    $ref: './paths/users/users.yaml'
