@@ -6,6 +6,8 @@ post:
     注意：盤點員平時為一般人，僅在被指派為 `checker` 時具有刪除權限。
   security:
     - bearerAuth: []
+  operationId: deleteAsset
+  x-allowed-roles: [root, admin, checker]
   parameters:
     - name: assetId
       in: path

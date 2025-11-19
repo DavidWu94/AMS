@@ -222,7 +222,8 @@ schemas:
         example: "david@example.com"
       role:
         type: string
-        description: 使用者角色。可選值如下：
+        description: |
+          使用者角色。可選值如下：
           - `root`：系統最高權限
           - `admin`：系統管理員（可管理盤點員指派等）
           - `user`：一般使用者（預設）

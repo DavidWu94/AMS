@@ -1,6 +1,8 @@
 post:
   summary: 建立資產 (管理員)
   description: 後台管理員建立新資產
+  operationId: createAsset
+  x-allowed-roles: [root, admin]
   security:
     - bearerAuth: []
   requestBody:
@@ -8,23 +10,23 @@ post:
     content:
       application/json:
         schema:
-          $ref: '../../components.yaml#/schemas/AssetCreateRequest'
+          $ref: "../../components.yaml#/schemas/AssetCreateRequest"
   responses:
     "201":
       description: 建立成功 (Created)
       content:
         application/json:
           schema:
-            $ref: '../../components.yaml#/schemas/Asset'
+            $ref: "../../components.yaml#/schemas/Asset"
     "400":
       description: 請求錯誤
       content:
         application/json:
           schema:
-            $ref: '../../components.yaml#/schemas/ErrorResponse'
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
     "401":
       description: 未授權
       content:
         application/json:
           schema:
-            $ref: '../../components.yaml#/schemas/ErrorResponse'
+            $ref: "../../components.yaml#/schemas/ErrorResponse"

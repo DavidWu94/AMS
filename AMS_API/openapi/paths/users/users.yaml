@@ -6,6 +6,7 @@ get:
   operationId: listUsers
   security:
     - bearerAuth: []
+  x-allowed-roles: [root, admin]
   parameters:
     - name: page
       in: query

@@ -3,6 +3,8 @@ get:
   description: 管理員用的查詢 API，支援以 code/name/category/location 等條件搜尋
   security:
     - bearerAuth: []
+  operationId: searchAssets
+  x-allowed-roles: [root, admin]
   parameters:
     - name: q
       in: query

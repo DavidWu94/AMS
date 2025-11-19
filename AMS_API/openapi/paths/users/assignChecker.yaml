@@ -6,6 +6,7 @@ post:
   operationId: assignCheckerRole
   security:
     - bearerAuth: []
+  x-allowed-roles: [root, admin]
   parameters:
     - name: userId
       in: path
