@@ -1,26 +1,68 @@
 get:
-  summary: Get user list
+  summary: 取得使用者列表
+  description: 管理員或系統人員查詢使用者清單（帳號由 LDAP 或外部系統管理；盤點員由管理員指定），支援分頁
   tags:
     - Users
+  operationId: listUsers
+  security:
+    - bearerAuth: []
+  parameters:
+    - name: page
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 1
+    - name: size
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 20
   responses:
     "200":
       description: OK
       content:
         application/json:
           schema:
-            type: array
-            items:
-              $ref: "../../components.yaml#/schemas/User"
-post:
-  summary: Create user
-  tags:
-    - Users
-  requestBody:
-    required: true
-    content:
-      application/json:
-        schema:
-          $ref: "../../components.yaml#/schemas/User"
-  responses:
-    "201":
-      description: Created
+            type: object
+            properties:
+              total:
+                type: integer
+                example: 1
+              page:
+                type: integer
+                example: 1
+              size:
+                type: integer
+                example: 20
+              items:
+                type: array
+                items:
+                  $ref: "../../components.yaml#/schemas/User"
+          examples:
+            default:
+              value:
+                total: 1
+                page: 1
+                size: 20
+                items:
+                  - id: "user-2025-0001"
+                    username: "david"
+                    name: "David Wu"
+                    email: "david@example.com"
+                    role: "admin"
+                    createdAt: "2025-11-17T22:00:00Z"
+                    updatedAt: "2025-11-18T08:30:00Z"
+    "401":
+      description: 未授權（需要登入）
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "403":
+      description: 權限不足（非管理員或 root）
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"

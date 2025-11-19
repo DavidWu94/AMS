@@ -1,0 +1,36 @@
+post:
+  summary: 盤點資產並更新位置/狀態 (盤點者)
+  description: 盤點者透過掃描 QR 進行盤點；若資產存在，更新 location/status/scannedAt 並回傳更新後資料；若不存在則回 404。
+  security:
+    - bearerAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components.yaml#/schemas/AssetInventoryRequest'
+  responses:
+    "200":
+      description: 盤點並更新成功
+      content:
+        application/json:
+          schema:
+            $ref: '../../components.yaml#/schemas/AssetInventoryResponse'
+    "400":
+      description: 請求格式錯誤
+      content:
+        application/json:
+          schema:
+            $ref: '../../components.yaml#/schemas/ErrorResponse'
+    "401":
+      description: 未授權或 JWT 無效
+      content:
+        application/json:
+          schema:
+            $ref: '../../components.yaml#/schemas/ErrorResponse'
+    "404":
+      description: 資產不存在（盤點失敗）
+      content:
+        application/json:
+          schema:
+            $ref: '../../components.yaml#/schemas/ErrorResponse'

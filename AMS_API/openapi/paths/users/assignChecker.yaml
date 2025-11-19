@@ -1,0 +1,61 @@
+post:
+  summary: 指派或移除盤點員
+  description: 管理員（或 root）將使用者指派為盤點員或移除盤點員資格。盤點員平時為一般人，僅在被指派時具有盤點權限。
+  tags:
+    - Users
+  operationId: assignCheckerRole
+  security:
+    - bearerAuth: []
+  parameters:
+    - name: userId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 使用者 ID（UUID 或資料庫 ID），要被指派或移除盤點員的目標使用者
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required: [action]
+          properties:
+            action:
+              type: string
+              description: 操作類型：`assign` 表示指派為盤點員，`revoke` 表示移除盤點員資格
+              enum: [assign, revoke]
+        examples:
+          assign:
+            value:
+              action: "assign"
+          revoke:
+            value:
+              action: "revoke"
+  responses:
+    "204":
+      description: 成功，無內容返回（已完成指派或移除）
+    "400":
+      description: 請求格式錯誤或 action 無效
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "401":
+      description: 未授權（需要登入）
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "403":
+      description: 權限不足（非管理員或 root）
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "404":
+      description: 找不到使用者
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"

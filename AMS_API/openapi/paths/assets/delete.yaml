@@ -1,0 +1,42 @@
+post:
+  summary: 刪除資產
+  description: |
+    標記資產為已刪除或實際移除（實作端可決定 soft-delete 或 hard-delete）。
+    允許角色：`root`, `admin`, `checker`（盤點員）。
+    注意：盤點員平時為一般人，僅在被指派為 `checker` 時具有刪除權限。
+  security:
+    - bearerAuth: []
+  parameters:
+    - name: assetId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 資產 ID（UUID 或資料庫 ID），要刪除的目標資產
+  responses:
+    "204":
+      description: 刪除成功，無內容返回
+    "400":
+      description: 請求格式錯誤
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "401":
+      description: 未授權
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "403":
+      description: 權限不足（僅限 root/admin/checker 可刪除）
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "404":
+      description: 資產不存在
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"

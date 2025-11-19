@@ -1,0 +1,71 @@
+get:
+  summary: 搜尋資產（可分頁）
+  description: 管理員用的查詢 API，支援以 code/name/category/location 等條件搜尋
+  security:
+    - bearerAuth: []
+  parameters:
+    - name: q
+      in: query
+      required: false
+      schema:
+        type: string
+      description: 關鍵字（對 name 或 description 搜尋）
+    - name: code
+      in: query
+      required: false
+      schema:
+        type: string
+      description: 精確 assetCode 搜尋
+    - name: category
+      in: query
+      required: false
+      schema:
+        type: string
+      description: 資產分類（篩選用，例如 Electronics、Furniture）
+    - name: location
+      in: query
+      required: false
+      schema:
+        type: string
+      description: 資產位置（篩選用，例如 Lab-101）
+    - name: page
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 1
+      description: 分頁頁碼，從 1 開始
+    - name: size
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 20
+      description: 每頁筆數
+  responses:
+    "200":
+      description: 搜尋結果
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              total:
+                type: integer
+                example: 123
+              page:
+                type: integer
+                example: 1
+              size:
+                type: integer
+                example: 20
+              items:
+                type: array
+                items:
+                  $ref: "../../components.yaml#/schemas/Asset"
+    "401":
+      description: 未授權
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"

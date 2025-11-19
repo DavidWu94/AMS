@@ -1,0 +1,23 @@
+get:
+  summary: 以 assetCode (QR) 查詢資產
+  description: 使用者掃描 QR 時呼叫，回傳資產資訊
+  parameters:
+    - name: assetCode
+      in: path
+      required: true
+      schema:
+        type: string
+      description: QR code 中包含的 assetCode
+  responses:
+    "200":
+      description: 找到資產
+      content:
+        application/json:
+          schema:
+            $ref: '../../components.yaml#/schemas/Asset'
+    "404":
+      description: 資產不存在
+      content:
+        application/json:
+          schema:
+            $ref: '../../components.yaml#/schemas/ErrorResponse'

@@ -1,0 +1,43 @@
+patch:
+  summary: 修改資產 (管理員)
+  description: 更新資產部分欄位
+  security:
+    - bearerAuth: []
+  parameters:
+    - name: assetId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: 資產 ID（UUID 或資料庫 ID）
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../components.yaml#/schemas/AssetUpdateRequest"
+  responses:
+    "200":
+      description: 更新成功
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/Asset"
+    "400":
+      description: 請求錯誤
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "401":
+      description: 未授權
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"
+    "404":
+      description: 資產不存在
+      content:
+        application/json:
+          schema:
+            $ref: "../../components.yaml#/schemas/ErrorResponse"

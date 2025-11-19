@@ -1,36 +1,22 @@
 post:
-      summary: 使用 LDAP 登入並獲取 JWT
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                username:
-                  type: string
-                  example: david
-                password:
-                  type: string
-                  example: mypassword
-      responses:
-        '200':
-          description: 登入成功
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  token:
-                    type: string
-                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-        '401':
-          description: LDAP 認證失敗
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                    example: Invalid credentials
+  summary: 使用者登入（LDAP）並取得 JWT
+  description: 使用者提供 username/password，後端驗證 LDAP，驗證成功回傳 token。
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components.yaml#/schemas/AuthLoginRequest'
+  responses:
+    "200":
+      description: 登入成功
+      content:
+        application/json:
+          schema:
+            $ref: '../../components.yaml#/schemas/AuthLoginResponse'
+    "401":
+      description: 認證失敗
+      content:
+        application/json:
+          schema:
+            $ref: '../../components.yaml#/schemas/ErrorResponse'

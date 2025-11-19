@@ -1,19 +1,247 @@
 schemas:
+  Asset:
+    type: object
+    properties:
+      assetId:
+        type: string
+        description: 資料庫或 UUID 識別
+        example: "a6f8d9e2-1c3b-4f5a-8b2c-0123456789ab"
+      assetCode:
+        type: string
+        description: QR code 內容（唯一）
+        example: "ASSET-2025-0001"
+      name:
+        type: string
+        description: 資產名稱
+        example: "Dell Laptop"
+      category:
+        type: string
+        description: 資產分類
+        example: "Electronics"
+      location:
+        type: string
+        description: 資產所在位置或儲放地點
+        example: "Lab-101"
+      status:
+        type: string
+        description: asset 狀態（例如 active / broken / missing）
+        example: "active"
+      description:
+        type: string
+        description: 資產描述或備註
+        example: "15 inch, i7, 16GB RAM"
+      imageUrl:
+        type: string
+        format: uri
+        description: 資產圖片 URL
+        example: "https://cdn.example.com/assets/asst-0001.jpg"
+      createdAt:
+        type: string
+        format: date-time
+        description: 建立時間 (UTC)
+        example: "2025-11-17T22:00:00Z"
+      updatedAt:
+        type: string
+        format: date-time
+        description: 最後更新時間 (UTC)
+        example: "2025-11-18T08:30:00Z"
+
+  AssetCreateRequest:
+    type: object
+    required: [assetCode, name]
+    properties:
+      assetCode:
+        type: string
+        description: 新資產的唯一代碼
+        example: "ASSET-2025-0001"
+      name:
+        type: string
+        description: 資產名稱
+        example: "Dell Laptop"
+      category:
+        type: string
+        description: 資產分類
+        example: "Electronics"
+      location:
+        type: string
+        description: 儲放位置
+        example: "Warehouse-1"
+      status:
+        type: string
+        description: 初始狀態
+        example: "active"
+      description:
+        type: string
+        description: 資產描述或備註
+      imageUrl:
+        type: string
+        format: uri
+        description: 資產圖片 URL
+
+  AssetUpdateRequest:
+    type: object
+    properties:
+      name:
+        type: string
+        description: 更新的資產名稱
+      category:
+        type: string
+        description: 更新的資產分類
+      location:
+        type: string
+        description: 更新的儲放位置
+      status:
+        type: string
+        description: 更新的資產狀態
+      description:
+        type: string
+        description: 更新的資產描述或備註
+      imageUrl:
+        type: string
+        format: uri
+        description: 更新的資產圖片 URL
+
+  AssetInventoryRequest:
+    type: object
+    required: [assetCode, location, status, scannedAt]
+    properties:
+      assetCode:
+        type: string
+        description: 被盤點的資產代碼
+        example: "ASSET-2025-0001"
+      location:
+        type: string
+        description: 盤點時的實際位置
+        example: "Lab-101"
+      status:
+        type: string
+        description: 盤點時的資產狀態
+        example: "active"
+      scannedAt:
+        type: string
+        format: date-time
+        description: 盤點時間 (UTC)
+        example: "2025-11-17T22:05:00Z"
+      scannedBy:
+        type: string
+        description: 盤點者帳號或姓名
+        example: "checker01"
+
+  AssetInventoryResponse:
+    type: object
+    properties:
+      success:
+        type: boolean
+        description: 是否成功
+      message:
+        type: string
+        description: 訊息或錯誤描述
+      asset:
+        $ref: "#/schemas/Asset"
+
+  InventoryRecord:
+    type: object
+    properties:
+      recordId:
+        type: string
+        example: "rec-20251117-0001"
+      assetId:
+        type: string
+        description: 對應的資產 ID
+      scannedAt:
+        type: string
+        format: date-time
+        description: 被掃描/盤點的時間
+      location:
+        type: string
+        description: 當時位置
+      status:
+        type: string
+        description: 當時狀態
+      scannedBy:
+        type: string
+        description: 盤點者帳號或姓名
+
+  AuthLoginRequest:
+    type: object
+    required: [username, password]
+    properties:
+      username:
+        type: string
+        description: 帳號或登入識別
+        example: "david"
+      password:
+        type: string
+        description: 密碼（建議透過 HTTPS 傳送）
+        example: "P@ssw0rd"
+
+  AuthLoginResponse:
+    type: object
+    properties:
+      token:
+        type: string
+        description: JWT 存取令牌
+        example: "eyJhbGc..."
+      expiresIn:
+        type: integer
+        description: 令牌有效秒數
+        example: 3600
+
+  ErrorResponse:
+    type: object
+    properties:
+      status:
+        type: string
+        description: 狀態字串 (通常為 "error")
+        example: "error"
+      message:
+        type: string
+        description: 錯誤或失敗原因描述
+        example: "Invalid credentials"
+
   User:
     type: object
+    required: [id, name]
     properties:
       id:
-        type: integer
+        type: string
+        description: 使用者 ID（UUID 或資料庫 ID）
+        example: "user-2025-0001"
+      username:
+        type: string
+        description: 使用者帳號 (login username)
+        example: "david"
       name:
         type: string
+        description: 使用者顯示名稱
+        example: "David Wu"
       email:
         type: string
+        format: email
+        description: 使用者電子郵件
+        example: "david@example.com"
+      role:
+        type: string
+        description: 使用者角色。可選值如下：
+          - `root`：系統最高權限
+          - `admin`：系統管理員（可管理盤點員指派等）
+          - `user`：一般使用者（預設）
+          - `checker`：盤點員（由管理員指定，平時為一般人）
+        enum: [root, admin, user, checker]
+        example: "user"
+      createdAt:
+        type: string
+        format: date-time
+        example: "2025-11-17T22:00:00Z"
+      updatedAt:
+        type: string
+        format: date-time
+        example: "2025-11-18T08:30:00Z"
 
-  UserCreate:
-    type: object
-    required: [name, email]
-    properties:
-      name:
-        type: string
-      email:
-        type: string
+securitySchemes:
+  bearerAuth:
+    type: http
+    scheme: bearer
+    bearerFormat: JWT
+    description: 使用 JWT 的 Bearer 認證（在 Authorization header 中傳遞 `Bearer <token>`）
+    x-description-zh: 使用 JWT 的 Bearer 認證（在 Authorization header 中傳遞 `Bearer <token>`）

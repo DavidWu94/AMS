@@ -1,11 +1,44 @@
 openapi: 3.1.0
 info:
-  title: AMS_API_規格書
+  title: AMS API
   version: "1.0.0"
+  description: |
+    Asset Management System API (Auth + Assets)
+    資產管理系統 API（認證 + 資產管理）
+  x-description-zh: 資產管理系統 API（認證 + 資產管理）
+
+servers:
+  - url: http://localhost:3000
+    description: Local development (本機開發)
+    x-description-zh: 本機開發環境
 
 paths:
-  /auth/login:
-    $ref: './paths/auth/login.yaml'
+  /api/auth/login:
+    $ref: "./paths/auth/login.yaml"
 
-  /users/users:
-    $ref: './paths/users/users.yaml'
+  /api/users:
+    $ref: "./paths/users/users.yaml"
+
+  /api/users/{userId}/assign-checker:
+    $ref: "./paths/users/assignChecker.yaml"
+
+  /api/assets:
+    $ref: "./paths/assets/create.yaml"
+
+  /api/assets/{assetId}:
+    $ref: "./paths/assets/update.yaml"
+
+  /api/assets/{assetId}/delete:
+    $ref: "./paths/assets/delete.yaml"
+
+  /api/assets/by-code/{assetCode}:
+    $ref: "./paths/assets/getByCode.yaml"
+
+  /api/assets/inventory:
+    $ref: "./paths/assets/inventory.yaml"
+
+  /api/assets/search:
+    $ref: "./paths/assets/search.yaml"
+
+components:
+  $ref: "./components.yaml"
